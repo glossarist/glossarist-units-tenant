@@ -1,0 +1,9 @@
+{
+  "register": "si-quantities",
+  "source_file": "quantities.yaml",
+  "description": "All quantities from unitsdb quantities.yaml are published: quantity_type 'base' (9 entries — the 7 canonical ISQ base quantities plus unitsdb's 'distance' and 'monetary_value') and 'derived' (191 entries).",
+  "include_quantity_types": [
+    "base",
+    "derived"
+  ]
+}

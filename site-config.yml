@@ -1,0 +1,36 @@
+id: units
+domain: vocab.oimlsmart.org
+uri_base: https://vocab.oimlsmart.org/vocab
+base_path: /vocab/
+title: SI Units and Quantities
+subtitle: UnitsDB as a glossarist dataset
+description: >-
+  SI units and ISQ quantities from the UnitsDB data repository
+  (unitsml/unitsdb), with English and French designations sourced from the
+  BIPM SI Brochure, the BIPM SI Digital Framework, NIST SP 811 and the
+  ISO 80000 series. Prepared as a units/quantities tenant for the
+  glossarist-server platform (JSI demonstration).
+translations:
+  fra:
+    subtitle: Unités SI et grandeurs du SI
+    description: >-
+      Unités SI et grandeurs du Système international issues du dépôt UnitsDB
+      (unitsml/unitsdb), avec les dénominations anglaise et française issues de
+      la Brochure du SI (BIPM), du SI Digital Framework, du NIST SP 811 et de la
+      série ISO 80000.
+ui_languages:
+- code: eng
+  label: English
+- code: fra
+  label: Français
+datasets:
+- id: si-units
+  local_path: datasets/si-units
+  color:
+    light: '#0F6BAE'
+    dark: '#3B82F6'
+- id: si-quantities
+  local_path: datasets/si-quantities
+  color:
+    light: '#0E7C66'
+    dark: '#14B8A6'

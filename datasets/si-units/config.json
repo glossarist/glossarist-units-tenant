@@ -1,0 +1,13 @@
+{
+  "register": "si-units",
+  "source_file": "units.yaml",
+  "description": "Which unitsdb units are published in this register. A unit is included when any of its unit_system_reference ids is listed below. The ids are unitsdb's own unit_system values (see unit_systems.yaml).",
+  "include_systems": [
+    "si-base",
+    "SI_derived_special",
+    "SI_derived_non-special",
+    "non-SI_acceptable",
+    "non-SI_nist_acceptable"
+  ],
+  "excluded_systems_note": "non-SI_not_acceptable units (259 in unitsdb 2.2.0) are not published."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "glossarist-units-tenant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UnitsDB as a glossarist-style dataset tenant (si-units + si-quantities registers) for glossarist-server ingestion",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}
