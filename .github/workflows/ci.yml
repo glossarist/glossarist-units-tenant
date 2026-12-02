@@ -1,0 +1,17 @@
+name: CI
+on: { push: { branches: [main] }, pull_request: {} }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - name: Clone the unitsdb source data
+        run: git clone --depth 1 https://github.com/unitsml/unitsdb.git "$RUNNER_TEMP/unitsdb"
+      - run: npm run build
+        env:
+          UNITSDB_DIR: ${{ runner.temp }}/unitsdb
+      - run: node scripts/verify-build.mjs
