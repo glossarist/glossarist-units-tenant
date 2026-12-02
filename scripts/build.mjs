@@ -153,7 +153,13 @@ function unitConceptNode(u) {
   const symbol = unitSymbol(u);
   const node = {
     "@id": conceptUri("si-units", id),
-    "@type": ["skos:Concept", "gloss:Concept", "qudt:Unit"],
+    // concept-model#104 model classes (ontologies/units.ttl, post-#107):
+    // gloss:Unit expands through the inline @context to
+    // https://www.glossarist.org/ontologies/Unit — the canonical glossarist
+    // term IRI (ontologies/prefixes.ttl SSOT). skos:Concept (aggregates'
+    // SKOS layer), gloss:Concept (glossarist model) and qudt:Unit (external
+    // alignment) stay; the typing is cumulative, never a switch.
+    "@type": ["skos:Concept", "gloss:Concept", "gloss:Unit", "qudt:Unit"],
     "gloss:identifier": id,
     "gloss:hasStatus": { "@id": "gloss:status/valid" },
     "skos:inScheme": { "@id": `${URI_BASE}/si-units` },
@@ -211,7 +217,12 @@ function quantityConceptNode(q) {
   const dv = dimensionVectorUri(q);
   const node = {
     "@id": conceptUri("si-quantities", id),
-    "@type": ["skos:Concept", "gloss:Concept", "qudt:QuantityKind"],
+    // concept-model#104 model classes (ontologies/units.ttl, post-#107):
+    // gloss:QuantityKind expands through the inline @context to
+    // https://www.glossarist.org/ontologies/QuantityKind — the canonical
+    // glossarist term IRI (ontologies/prefixes.ttl SSOT). skos:Concept,
+    // gloss:Concept and qudt:QuantityKind (external alignment) stay.
+    "@type": ["skos:Concept", "gloss:Concept", "gloss:QuantityKind", "qudt:QuantityKind"],
     "gloss:identifier": id,
     "gloss:hasStatus": { "@id": "gloss:status/valid" },
     "skos:inScheme": { "@id": `${URI_BASE}/si-quantities` },

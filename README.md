@@ -10,8 +10,8 @@ Two registers are produced into `dist/data/`:
 
 | register        | source (unitsdb)  | contents                                                                                                     | typing (rdf:type)                                      |
 | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `si-units`      | `units.yaml`      | 126 units: SI base (8), SI derived with special names (22), other SI derived (58), non-SI accepted (33+5 NIST) | `skos:Concept`, `gloss:Concept`, **`qudt:Unit`**       |
-| `si-quantities` | `quantities.yaml` | 200 quantities: base (9) + derived (191), linked to units by 227 `hasUnit` edges                              | `skos:Concept`, `gloss:Concept`, **`qudt:QuantityKind`** |
+| `si-units`      | `units.yaml`      | 126 units: SI base (8), SI derived with special names (22), other SI derived (58), non-SI accepted (33+5 NIST) | `skos:Concept`, `gloss:Concept`, **`gloss:Unit`**, **`qudt:Unit`**       |
+| `si-quantities` | `quantities.yaml` | 200 quantities: base (9) + derived (191), linked to units by 227 `hasUnit` edges                              | `skos:Concept`, `gloss:Concept`, **`gloss:QuantityKind`**, **`qudt:QuantityKind`** |
 
 A unit is included when unitsdb tags it with any of the systems listed in
 `datasets/si-units/config.json`; unitsdb's `non-SI_not_acceptable` units
@@ -157,13 +157,21 @@ xsd, qudt) so SPARQL sees the classes without depending on any remote
 context document. Every concept carries:
 
 - `rdf:type` **`skos:Concept`** plus **`gloss:Concept`** (glossarist model)
-  and the item class: **`http://qudt.org/schema/qudt/Unit`** for units,
-  **`http://qudt.org/schema/qudt/QuantityKind`** for quantities. QUDT was
+  and the item classes: **`gloss:Unit`** (`https://www.glossarist.org/ontologies/Unit`,
+  concept-model#104 `ontologies/units.ttl` — canonical term IRIs per
+  `ontologies/prefixes.ttl`) plus **`http://qudt.org/schema/qudt/Unit`** for units,
+  and **`gloss:QuantityKind`** (`https://www.glossarist.org/ontologies/QuantityKind`)
+  plus **`http://qudt.org/schema/qudt/QuantityKind`** for quantities. The typing is
+  cumulative, never a switch: `skos:Concept` carries the aggregates' SKOS layer,
+  the `gloss:` classes are the #104 model classes (the units module declares them
+  `rdfs:subClassOf skos:Concept`), and QUDT stays for external alignment — QUDT was
   chosen over OM because unitsdb already ships QUDT vocabulary references for
   273 unit references and 168 quantity references plus QUDT dimension-vector
   URIs, making the mapping exact rather than inferred; OM (ontomlm / units
   of measure ontology) is not referenced by unitsdb, so any OM typing would
-  have been invented, not recorded.
+  have been invented, not recorded. The license gate for the unitsdb-derived
+  data is closed (owner determination on concept-model#104, 2026-12-01:
+  "unitsdb is ours — can proceed").
 - `skos:prefLabel` (and `skos:altLabel` where unitsdb lists further names,
   e.g. "metre"/"meter", "time"/"duration") with `eng`/`fra` language tags —
   the 3-letter tags the canonical glossarist datasets (oimlsmart/vocab) use.
