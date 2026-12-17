@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Smoke-check the built registers in dist/data/ against the build contract:
-//   - si-units: 126 concepts, si-quantities: 200 concepts
+//   - si-units: 148 concepts, si-quantities: 202 concepts
 //   - every concept node carries the exact 4-type set
 //     (skos:Concept, gloss:Concept, gloss:Unit, qudt:Unit) for si-units and
 //     (skos:Concept, gloss:Concept, gloss:QuantityKind, qudt:QuantityKind)
@@ -20,12 +20,12 @@ const URI_BASE = "https://vocab.oimlsmart.org/vocab";
 
 const EXPECTED = {
   "si-units": {
-    conceptCount: 126,
+    conceptCount: 148,
     types: ["skos:Concept", "gloss:Concept", "gloss:Unit", "qudt:Unit"],
     hasEdges: false,
   },
   "si-quantities": {
-    conceptCount: 200,
+    conceptCount: 202,
     types: ["skos:Concept", "gloss:Concept", "gloss:QuantityKind", "qudt:QuantityKind"],
     hasEdges: true,
   },
