@@ -10,12 +10,12 @@ Two registers are produced into `dist/data/`:
 
 | register        | source (unitsdb)  | contents                                                                                                     | typing (rdf:type)                                      |
 | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `si-units`      | `units.yaml`      | 126 units: SI base (8), SI derived with special names (22), other SI derived (58), non-SI accepted (33+5 NIST) | `skos:Concept`, `gloss:Concept`, **`gloss:Unit`**, **`qudt:Unit`**       |
-| `si-quantities` | `quantities.yaml` | 200 quantities: base (9) + derived (191), linked to units by 227 `hasUnit` edges                              | `skos:Concept`, `gloss:Concept`, **`gloss:QuantityKind`**, **`qudt:QuantityKind`** |
+| `si-units`      | `units.yaml`      | 148 units: SI base (21), SI derived with special names (22), other SI derived (65), non-SI accepted (35+5 NIST) | `skos:Concept`, `gloss:Concept`, **`gloss:Unit`**, **`qudt:Unit`**       |
+| `si-quantities` | `quantities.yaml` | 202 quantities: base (9) + derived (193), linked to units by 307 `hasUnit` edges                              | `skos:Concept`, `gloss:Concept`, **`gloss:QuantityKind`**, **`qudt:QuantityKind`** |
 
 A unit is included when unitsdb tags it with any of the systems listed in
 `datasets/si-units/config.json`; unitsdb's `non-SI_not_acceptable` units
-(259) are excluded. All 200 quantities are published; the `base` group is
+(259) are excluded. All 202 quantities are published; the `base` group is
 unitsdb's own base list, which contains the 7 canonical ISQ base
 quantities plus `distance` and `monetary_value` (see Honest gaps).
 
@@ -65,15 +65,15 @@ Last verified output (unitsdb `035665f8f87633c921e9a262478910d28fe85e37`):
 ```
 DRY RUN (pass --push to write)
 registers found: si-quantities, si-units
-rows: 326 concepts, 448 designations, 733 sources, statements: 1740
+rows: 350 concepts, 481 designations, 733 sources, statements: 1740
 r2 objects: 15
 dry run complete
 ```
 
-326 concepts = 126 units + 200 quantities. 448 designations = 126 + 44 fr
-(units) + 200 + 78 fr (quantities). 733 source rows = per-localization
+350 concepts = 148 units + 202 quantities. 481 designations = 148 + 53 fr
+(units) + 202 + 78 fr (quantities). 733 source rows = per-localization
 concept sources (unitsdb references, mirrored per language as the ingest
-expects) + 5 bibliography entries per register. The 227 `hasUnit` edges
+expects) + 5 bibliography entries per register. The 307 `hasUnit` edges
 land in the D1 `relations` table.
 
 ## Provenance
@@ -193,7 +193,7 @@ context document. Every concept carries:
 - `qudt:hasDimensionVector` (quantities) — the QUDT dimension-vector URI
   attached to the quantity's dimension in unitsdb `dimensions.yaml`
   (e.g. `http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T0D0` for length);
-  present for 195 of 200 quantities.
+  present for 197 of 202 quantities.
 - `skos:inScheme` — the register's `skos:ConceptScheme` node, emitted in the
   aggregate file.
 - quantity → unit relations are carried by `edges.json` (`hasUnit`), inverted
@@ -217,7 +217,7 @@ context document. Every concept carries:
   there are no English or French definitions for any unit or quantity.
   `languageStats.*.definitions` is honestly 0 and the CSV definition column
   is empty. Nothing was paraphrased or imported from elsewhere.
-- **French coverage is partial**: 44 of 126 units and 78 of 200 quantities
+- **French coverage is partial**: 53 of 148 units and 78 of 202 quantities
   have French designations. Concepts without French have no `fra` key at all
   (no `eng`-value copying, no machine translation).
 - **No IEC 62720 IRDI codes** anywhere in unitsdb (see Typing above).
@@ -226,9 +226,9 @@ context document. Every concept carries:
 - **Base-quantity list is unitsdb's, not exactly ISQ-7**: it includes
   `distance` and `monetary_value` alongside the seven canonical ISQ base
   quantities; `monetary_value` has no NIST identifier (UnitsML id only).
-- **`hasUnit` edges cover published units only** (126 of 380); quantities
+- **`hasUnit` edges cover published units only** (148 of 445); quantities
   whose only unit references are unpublished `non-SI_not_acceptable` units
-  have no edges (36 of 200 quantities end up with zero edges).
+  have no edges (38 of 202 quantities end up with zero edges).
 - **Equivalence classes** (unitsdb models `energy`/`work`/`kinetic_energy`
   sharing a class, 6 quantities total) are not modeled as SKOS relations.
 - **Prefixes (33), dimensions (93) and currencies (178)** are upstream data
